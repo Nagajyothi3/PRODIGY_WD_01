@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect | Professional Job Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 12px 40px;
+            background-color: rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav.scrolled {
+            background-color: rgba(20, 20, 30, 0.98);
+            padding: 8px 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav ul li {
+            margin: 0 8px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 3px solid transparent;
+        }
+
+        nav ul li a:hover {
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            border-bottom: 3px solid #00ffff;
+            font-weight: 700;
+        }
+
+        nav ul li a.active {
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+            border-bottom: 3px solid #00ffff;
+        }
+
+        nav.scrolled ul li a {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        nav.scrolled ul li a:hover {
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Home Section */
+        #home {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #1abc9c 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            padding-top: 0 !important;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,144C960,149,1056,139,1152,133.3C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .home-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .home-content h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            animation: slideInDown 0.8s ease;
+            color: white;
+        }
+
+        .home-content p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: slideInUp 0.8s ease 0.2s both;
+            color: white;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+            text-decoration: none;
+            animation: slideInUp 0.8s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.6);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Jobs Section */
+        #jobs {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 80px 20px;
+            min-height: 100vh;
+        }
+
+        #jobs h1 {
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 48px;
+        }
+
+        .jobs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            transform: translateY(0);
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .job-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .job-card-content {
+            padding: 25px;
+        }
+
+        .job-card-content h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .job-card-content p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .job-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        /* Companies Section */
+        #companies {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 80px 20px;
+            min-height: 100vh;
+        }
+
+        #companies h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 48px;
+        }
+
+        .companies-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .company-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .company-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+            border-color: #ff6b6b;
+        }
+
+        .company-logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .company-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .company-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Resume Section */
+        #resume {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 80px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #resume h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 48px;
+        }
+
+        .resume-container {
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .upload-area {
+            border: 3px dashed white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        .upload-area i {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        .resume-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .resume-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 80px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #contact h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 48px;
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-10px);
+        }
+
+        .contact-item i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #ff6b6b;
+        }
+
+        .contact-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .contact-item p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(20, 20, 30, 0.98);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 4px;
+            }
+
+            nav ul li {
+                margin: 0 4px;
+            }
+
+            nav ul li a {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+
+            .home-content h1 {
+                font-size: 44px;
+            }
+
+            .home-content p {
+                font-size: 18px;
+            }
+
+            h1 {
+                font-size: 36px !important;
+            }
+
+            .jobs-container,
+            .companies-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation Menu -->
+<nav id="navbar">
+    <ul>
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#jobs" class="nav-link">Find Jobs</a></li>
+        <li><a href="#companies" class="nav-link">Companies</a></li>
+        <li><a href="#resume" class="nav-link">Upload Resume</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Home Section -->
+<section id="home">
+    <div class="home-content">
+        <h1>🚀 CareerConnect</h1>
+        <p>Your Gateway to Dream Career Opportunities</p>
+        <p style="font-size: 16px; margin-bottom: 30px;">Connect with top companies and land your next opportunity</p>
+        <a href="#jobs" class="cta-button">Explore Jobs Now</a>
+    </div>
+</section>
+
+<!-- Jobs Section -->
+<section id="jobs">
+    <h1>💼 Find Your Dream Job</h1>
+    <div class="jobs-container">
+        <div class="job-card">
+            <div class="job-card-image">💻</div>
+            <div class="job-card-content">
+                <h3>Senior Full Stack Developer</h3>
+                <p><strong>Tech Innovations Inc.</strong></p>
+                <p>New Delhi, India • Full-time</p>
+                <p style="margin-top: 15px; color: #444;">Build scalable web applications with React, Node.js, and MongoDB. Lead a team of developers.</p>
+                <div style="margin-top: 15px;">
+                    <span class="job-tag">React</span>
+                    <span class="job-tag">Node.js</span>
+                    <span class="job-tag">5+ yrs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-card-image">📊</div>
+            <div class="job-card-content">
+                <h3>Data Scientist</h3>
+                <p><strong>Analytics Pro</strong></p>
+                <p>Bangalore, India • Full-time</p>
+                <p style="margin-top: 15px; color: #444;">Work on ML models and data analysis. Turn data into insights for business growth.</p>
+                <div style="margin-top: 15px;">
+                    <span class="job-tag">Python</span>
+                    <span class="job-tag">ML</span>
+                    <span class="job-tag">3+ yrs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-card-image">🎨</div>
+            <div class="job-card-content">
+                <h3>UI/UX Designer</h3>
+                <p><strong>Design Studio Co.</strong></p>
+                <p>Mumbai, India • Full-time</p>
+                <p style="margin-top: 15px; color: #444;">Create beautiful user interfaces and experiences for millions of users worldwide.</p>
+                <div style="margin-top: 15px;">
+                    <span class="job-tag">Figma</span>
+                    <span class="job-tag">Design</span>
+                    <span class="job-tag">2+ yrs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-card-image">🔒</div>
+            <div class="job-card-content">
+                <h3>Cybersecurity Specialist</h3>
+                <p><strong>SecureNet Ltd.</strong></p>
+                <p>Hyderabad, India • Full-time</p>
+                <p style="margin-top: 15px; color: #444;">Protect systems and data from cyber threats. Implement security solutions.</p>
+                <div style="margin-top: 15px;">
+                    <span class="job-tag">Security</span>
+                    <span class="job-tag">Linux</span>
+                    <span class="job-tag">4+ yrs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-card-image">📱</div>
+            <div class="job-card-content">
+                <h3>Mobile App Developer</h3>
+                <p><strong>AppWorks Studio</strong></p>
+                <p>Pune, India • Full-time</p>
+                <p style="margin-top: 15px; color: #444;">Develop cross-platform mobile applications using Flutter and React Native.</p>
+                <div style="margin-top: 15px;">
+                    <span class="job-tag">Flutter</span>
+                    <span class="job-tag">Mobile</span>
+                    <span class="job-tag">3+ yrs</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-card-image">☁️</div>
+            <div class="job-card-content">
+                <h3>Cloud Architect</h3>
+                <p><strong>CloudTech Solutions</strong></p>
+                <p>Chennai, India • Full-time</p>
+                <p style="margin-top: 15px; color: #444;">Design and implement cloud infrastructure using AWS, Azure, and GCP.</p>
+                <div style="margin-top: 15px;">
+                    <span class="job-tag">AWS</span>
+                    <span class="job-tag">Cloud</span>
+                    <span class="job-tag">5+ yrs</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Companies Section -->
+<section id="companies">
+    <h1>🏢 Top Companies Hiring</h1>
+    <div class="companies-container">
+        <div class="company-card">
+            <div class="company-logo">Google</div>
+            <h3>Google</h3>
+            <p>Tech giant innovating the future with AI, Cloud, and More</p>
+            <p style="margin-top: 15px; font-size: 12px;">📍 Mountain View, CA • 200+ openings</p>
+        </div>
+
+        <div class="company-card">
+            <div class="company-logo">Microsoft</div>
+            <h3>Microsoft</h3>
+            <p>Enterprise solutions for businesses worldwide</p>
+            <p style="margin-top: 15px; font-size: 12px;">📍 Redmond, WA • 150+ openings</p>
+        </div>
+
+        <div class="company-card">
+            <div class="company-logo">Amazon</div>
+            <h3>Amazon</h3>
+            <p>E-commerce and cloud computing leader</p>
+            <p style="margin-top: 15px; font-size: 12px;">📍 Seattle, WA • 180+ openings</p>
+        </div>
+
+        <div class="company-card">
+            <div class="company-logo">Meta</div>
+            <h3>Meta</h3>
+            <p>Building the next era of the internet</p>
+            <p style="margin-top: 15px; font-size: 12px;">📍 Menlo Park, CA • 120+ openings</p>
+        </div>
+
+        <div class="company-card">
+            <div class="company-logo">Apple</div>
+            <h3>Apple</h3>
+            <p>Innovation in technology and design</p>
+            <p style="margin-top: 15px; font-size: 12px;">📍 Cupertino, CA • 100+ openings</p>
+        </div>
+
+        <div class="company-card">
+            <div class="company-logo">Netflix</div>
+            <h3>Netflix</h3>
+            <p>Entertainment streaming at scale</p>
+            <p style="margin-top: 15px; font-size: 12px;">📍 Los Gatos, CA • 80+ openings</p>
+        </div>
+    </div>
+</section>
+
+<!-- Resume Section -->
+<section id="resume">
+    <h1>📄 Upload Your Resume</h1>
+    <div class="resume-container">
+        <div class="upload-area" onclick="document.querySelector('.upload-input').click()">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3 style="margin-bottom: 10px;">Drop your resume here</h3>
+            <p>Or click to browse your files</p>
+            <input type="file" class="upload-input" accept=".pdf,.doc,.docx">
+        </div>
+        <button class="resume-btn" onclick="alert('Resume submitted successfully!')">
+            <i class="fas fa-paper-plane"></i> Submit Resume
+        </button>
+        <p style="margin-top: 20px; text-align: center; font-size: 13px;">
+            Supported formats: PDF, DOC, DOCX (Max 5MB)
+        </p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <h1>📞 Get In Touch</h1>
+    <div class="contact-container">
+        <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <h3>Email</h3>
+            <p>support@careerconnect.com</p>
+            <p style="font-size: 12px; margin-top: 10px;">We'll respond within 24 hours</p>
+        </div>
+
+        <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <h3>Phone</h3>
+            <p>+91-XXXX-XXXX-XX</p>
+            <p style="font-size: 12px; margin-top: 10px;">Monday to Friday, 9 AM to 6 PM</p>
+        </div>
+
+        <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Office</h3>
+            <p>New Delhi, India</p>
+            <p style="font-size: 12px; margin-top: 10px;">Visit us for partnerships</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2026 CareerConnect. All rights reserved.</p>
+    <p>Follow us on Social Media | Privacy Policy | Terms of Service</p>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    // Get the navbar and all nav links
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    // Scroll Event - Change navbar style on scroll
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        // Set active link based on current section
+        updateActiveLink();
+    });
+
+    // Update active link based on scroll position
+    function updateActiveLink() {
+        let current = 'home'; // Default to home
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (window.scrollY >= sectionTop - 150) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    // Smooth scroll with active link update
+    navLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            
+            if (targetSection) {
+                // Set active immediately on click
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Scroll to section
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Initialize active link on page load
+    window.addEventListener('load', function() {
+        // Ensure home is active on initial load
+        if (window.scrollY < 100) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#home') {
+                    link.classList.add('active');
+                }
+            });
+        } else {
+            updateActiveLink();
+        }
+    });
+
+    // Also call on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.scrollY < 100) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#home') {
+                    link.classList.add('active');
+                }
+            });
+        }
+    });
+
+    // File upload handler
+    document.querySelector('.upload-input').addEventListener('change', function(e) {
+        const fileName = e.target.files[0]?.name;
+        if (fileName) {
+            alert(`File "${fileName}" selected successfully!`);
+        }
+    });
+</script>
+
+</body>
+</html>

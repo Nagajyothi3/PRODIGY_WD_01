@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareerConnect | Job Portal</title>
+
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Navbar on Scroll */
+        nav.scrolled {
+            background-color: rgba(30, 30, 30, 0.95);
+            padding: 10px 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        nav ul li {
+            margin: 0 12px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+        }
+
+        /* Hover Effect */
+        nav ul li a:hover {
+            background-color: #ffc107;
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Active Link Effect */
+        nav ul li a.active {
+            background-color: #ff5722;
+            color: white;
+            font-weight: 600;
+        }
+
+        nav.scrolled ul li a {
+            color: #ffffff;
+        }
+
+        nav.scrolled ul li a:hover {
+            background-color: #ff5722;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 87, 34, 0.4);
+        }
+
+        /* Sections */
+        section {
+            height: 100vh;
+            padding-top: 120px;
+            text-align: center;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #home {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        #jobs {
+            background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        }
+
+        #companies {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        #resume {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        #contact {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        #contact p {
+            color: #333;
+            text-shadow: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            nav ul li {
+                margin: 0;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            nav {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation Menu -->
+<nav id="navbar">
+    <ul>
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#jobs" class="nav-link">Jobs</a></li>
+        <li><a href="#companies" class="nav-link">Companies</a></li>
+        <li><a href="#resume" class="nav-link">Post Resume</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Sections -->
+<section id="home">
+    <div>
+        <h1>🚀 CareerConnect</h1>
+        <p>Your Gateway to Career Opportunities</p>
+    </div>
+</section>
+
+<section id="jobs">
+    <div>
+        <h1>💼 Find Jobs</h1>
+        <p>Search jobs by skill, role, and location</p>
+    </div>
+</section>
+
+<section id="companies">
+    <div>
+        <h1>🏢 Top Companies</h1>
+        <p>Explore companies hiring right now</p>
+    </div>
+</section>
+
+<section id="resume">
+    <div>
+        <h1>📄 Post Your Resume</h1>
+        <p>Upload your resume and get noticed</p>
+    </div>
+</section>
+
+<section id="contact">
+    <div>
+        <h1>📞 Contact Us</h1>
+        <p>Email: support@careerconnect.com</p>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script>
+    // Get the navbar and all nav links
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    // Scroll Event - Change navbar style on scroll
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        // Set active link based on current section
+        updateActiveLink();
+    });
+
+    // Update active link based on scroll position
+    function updateActiveLink() {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (window.scrollY >= sectionTop - 150) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    // Smooth scroll with active link update
+    navLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Initialize active link on page load
+    updateActiveLink();
+</script>
+
+</body>
+</html>
